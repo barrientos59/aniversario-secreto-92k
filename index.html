@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Feliz Aniversario ❤️</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family: system-ui, Arial, sans-serif;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+.container{
+  position:relative;
+  height:100vh;
+  width:100vw;
+}
+
+/* SLIDES */
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+
+.slide.active{ opacity:1; }
+
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: var(--bg);
+  background-size:cover;
+  background-position:center;
+  filter:blur(30px) brightness(.55);
+  transform:scale(1.2);
+}
+
+.slide img{
+  position:relative;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  border-radius:16px;
+  box-shadow:0 20px 70px rgba(0,0,0,.6);
+}
+
+/* TEXTO */
+
+.texto{
+  position:absolute;
+  bottom:60px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  padding:0 16px;
+}
+
+.card{
+  background:rgba(0,0,0,.4);
+  backdrop-filter:blur(10px);
+  border-radius:18px;
+  padding:16px 20px;
+  font-size:clamp(18px,4vw,28px);
+  text-align:center;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.7s;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  background:black;
+  z-index:10;
+}
+
+input{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  margin-top:10px;
+}
+
+button{
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.heart{
+  font-size:80px;
+  cursor:pointer;
+  animation:latido 1s infinite;
+}
+
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+.final{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:1.5s;
+}
+
+.final.show{
+  opacity:1;
+}
+
+.finalText{
+  font-size:clamp(34px,8vw,80px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="slide active"><img src="foto1.jpg"></div>
+<div class="slide"><img src="foto2.jpg"></div>
+<div class="slide"><img src="foto3.jpg"></div>
+<div class="slide"><img src="foto4.jpg"></div>
+<div class="slide"><img src="foto5.jpg"></div>
+<div class="slide"><img src="foto6.jpg"></div>
+<div class="slide"><img src="foto7.jpg"></div>
+<div class="slide"><img src="foto8.jpg"></div>
+<div class="slide"><img src="foto9.jpg"></div>
+
+<div class="texto">
+<div class="card" id="mensaje"></div>
+</div>
+
+<div class="final" id="final">
+<div class="finalText">Te amo princesa hermosa ❤️</div>
+</div>
+
+<div class="overlay" id="overlay">
+
+<div id="passwordScreen">
+<h2>Introduce la contraseña ❤️</h2>
+<input id="pwd" type="password">
+<button onclick="checkPassword()">Entrar</button>
+</div>
+
+<div id="timerScreen" style="display:none;">
+<h2>Algo especial está por llegar...</h2>
+<div id="countdown"></div>
+</div>
+
+<div id="startScreen" style="display:none;">
+<div class="heart" onclick="startShow()">❤️</div>
+<p>Toca el corazón para empezar</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const PASSWORD="newton2019";
+const unlockDate=new Date("2026-02-15T00:00:00");
+
+const textos=[
+"No sé exactamente cuándo pasó… pero en algún momento te convertiste en mi lugar favorito.",
+"Contigo todo es más fácil, más bonito y más real.",
+"Cada recuerdo contigo es una pequeña historia que nunca quiero olvidar.",
+"Por entenderme incluso cuando no sé explicarme.",
+"Por hacer que los momentos simples sean los mejores.",
+"Por todas las aventuras que ya vivimos…",
+"Y por todas las que todavía nos esperan.",
+"Porque si volviera atrás… te elegiría otra vez ❤️",
+"Gracias por ser tú. Gracias por quedarte."
+];
+
+const slides=document.querySelectorAll(".slide");
+const mensaje=document.getElementById("mensaje");
+const final=document.getElementById("final");
+
+slides.forEach(s=>{
+const img=s.querySelector("img").src;
+s.style.setProperty("--bg",`url(${img})`);
+});
+
+function checkPassword(){
+if(document.getElementById("pwd").value===PASSWORD){
+document.getElementById("passwordScreen").style.display="none";
+document.getElementById("timerScreen").style.display="block";
+}else{
+alert("Contraseña incorrecta");
+}
+}
+
+function updateCountdown(){
+const now=new Date();
+const diff=unlockDate-now;
+
+if(diff<=0){
+document.getElementById("timerScreen").style.display="none";
+document.getElementById("startScreen").style.display="block";
+return;
+}
+
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor(diff/(1000*60*60))%24;
+const m=Math.floor(diff/(1000*60))%60;
+const s=Math.floor(diff/1000)%60;
+
+document.getElementById("countdown").innerText=`${d}d ${h}h ${m}m ${s}s`;
+}
+
+setInterval(updateCountdown,1000);
+
+let index=0;
+
+function showText(t){
+mensaje.classList.remove("show");
+setTimeout(()=>{
+mensaje.innerText=t;
+mensaje.classList.add("show");
+},50);
+}
+
+function startShow(){
+
+document.getElementById("overlay").style.display="none";
+showText(textos[0]);
+
+setInterval(()=>{
+slides[index].classList.remove("active");
+index++;
+
+if(index<slides.length){
+slides[index].classList.add("active");
+showText(textos[index]);
+}else{
+mensaje.style.display="none";
+final.classList.add("show");
+}
+
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
